@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MedCare Hospital</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== General ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+    scroll-behavior: smooth;
+}
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.icon {
+    position: absolute;
+    font-size: 50px;
+    opacity: 0.1;
+    animation: float 15s infinite ease-in-out;
+}
+.icon:nth-child(1){ left: 10%; top: 20%; }
+.icon:nth-child(2){ left: 80%; top: 30%; animation-duration: 20s; }
+.icon:nth-child(3){ left: 40%; top: 70%; animation-duration: 18s; }
+.icon:nth-child(4){ left: 70%; top: 80%; animation-duration: 25s; }
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-60px); }
+    100% { transform: translateY(0); }
+}
+
+/* Header */
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: #020617;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+nav a:hover {
+    color: #14b8a6;
+    transform: scale(1.1);
+}
+
+/* Hero */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+}
+.hero-text h1 { font-size: 50px; margin-bottom: 20px; }
+.hero-text p { font-size: 20px; margin-bottom: 30px; }
+
+/* Buttons */
+.hero-text .btn,
+.form .btn {
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 4px 15px rgba(20,184,166,0.5);
+}
+.hero-text .btn:hover,
+.form .btn:hover {
+    transform: scale(1.15) rotate(-1deg);
+    box-shadow: 0 8px 25px rgba(20,184,166,0.7);
+}
+
+.hero img { width: 400px; border-radius: 20px; }
+
+/* Sections */
+section { text-align: center; padding: 80px 10%; }
+.service-cards, .doctor-list { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.card, .doctor { background: #1e293b; padding: 30px; border-radius: 15px; width: 250px; transition: 0.4s; text-align: center; }
+.card i, .doctor i { font-size: 40px; color: #14b8a6; margin-bottom: 10px; }
+.card:hover, .doctor:hover { transform: translateY(-15px) scale(1.05); }
+.doctor img { width: 200px; border-radius: 10px; }
+
+/* Appointment Form */
+section#appointment {
+    background: #111827;
+    padding: 100px 10%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    margin: 50px 0;
+}
+section#appointment h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #14b8a6;
+}
+.form { max-width: 400px; margin: auto; font-family: "Times New Roman", serif; }
+input, textarea { width: 100%; padding: 16px; margin: 10px 0; border-radius: 6px; border: none; background: #1e293b; color: white; font-size: 16px; }
+textarea { min-height: 120px; }
+
+/* Footer */
+footer { text-align: center; padding: 30px; background: #020617; margin-top: 40px; }
+
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="background">
+    <i class="fa-solid fa-heart icon"></i>
+    <i class="fa-solid fa-stethoscope icon"></i>
+    <i class="fa-solid fa-syringe icon"></i>
+    <i class="fa-solid fa-pills icon"></i>
+</div>
+
+<!-- Header -->
+<header>
+<h2>MedCare</h2>
+<nav>
+<a href="#hero">Home</a>
+<a href="#services">Services</a>
+<a href="#doctors">Doctors</a>
+<a href="#appointment">Book Appointment</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- Hero -->
+<section id="hero" class="hero">
+<div class="hero-text">
+<h1>Modern Healthcare For Everyone</h1>
+<p>MedCare Hospital provides advanced medical technology, experienced doctors, and the best patient care.</p>
+<a href="#appointment"><button class="btn">Book Appointment</button></a>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54" alt="Hospital">
+</div>
+</section>
+
+<!-- Services -->
+<section id="services">
+<h2>Our Services</h2>
+<div class="service-cards">
+<div class="card"><i class="fa-solid fa-truck-medical"></i><h3>Emergency Care</h3><p>24/7 emergency services with professional doctors and modern equipment.</p></div>
+<div class="card"><i class="fa-solid fa-vials"></i><h3>Laboratory</h3><p>Advanced medical tests with fast and accurate results.</p></div>
+<div class="card"><i class="fa-solid fa-user-doctor"></i><h3>Specialists</h3><p>Professional doctors in multiple specialties for the best patient care.</p></div>
+</div>
+</section>
+
+<!-- Doctors -->
+<section id="doctors">
+<h2>Our Doctors</h2>
+<div class="doctor-list">
+<div class="doctor"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d" alt="Dr Ahmed"><h3>Dr Ahmed</h3><p>Cardiologist - 10 years experience</p></div>
+<div class="doctor"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f" alt="Dr Sara"><h3>Dr Sara</h3><p>Pediatrician - 8 years experience</p></div>
+<div class="doctor"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d" alt="Dr Omar"><h3>Dr Omar</h3><p>Neurologist - 12 years experience</p></div>
+</div>
+</section>
+
+<!-- Appointment -->
+<section id="appointment">
+<h2>Book an Appointment</h2>
+<form class="form">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email" required>
+<input type="date" required>
+<textarea placeholder="Describe your problem" required></textarea>
+<button class="btn" type="submit">Submit Appointment</button>
+</form>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+<h2>Contact Us</h2>
+<p>📞 Phone: +123456789</p>
+<p>📧 Email: info@medcare.com</p>
+<p>📍 Address: Your City</p>
+</section>
+
+<footer>
+<p>© 2026 MedCare Hospital</p>
+</footer>
+
+</body>
+</html>
